@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-083419-7DB9-GKWUniformCubeTilings",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "3661a425767c643ac200091e882f2f5f73e9457e9ccbbb0a08e33bcc00b2a4c9",
+      "source": {
+        "revision": "3e83c82e415d44f897b4ee017d3d5c50482e0499",
+        "path": "README.md",
+        "sha256": "9afb06f16c6c9c3bf7c36e21500a7792a504101b2746699595d672a7f607bf5f",
+        "authors": [
+          "Manting Guo",
+          "Peiru Kuang",
+          "Yan Wang"
+        ],
+        "locator": "p. 4, Theorem 1.5",
+        "prior_credit": "Guo, Kuang and Wang give the proof in the cited edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each fixed integer $r\\ge2$, $\\log f_r(d)/(n\\log d)\\to r/2^{r-1}$.",
+          "title": "Leading growth of fixed dimensional cube tilings",
+          "value": "This fixes the leading term even for pure square tilings."
+        },
+        "zh": {
+          "statement": "对固定整数 $r\\ge2$，有 $\\log f_r(d)/(n\\log d)\\to r/2^{r-1}$。",
+          "title": "固定维立方体铺砌的首项",
+          "value": "该式也确定了纯正方形铺砌的首项。"
+        }
+      }
+    }
+  }
 }
