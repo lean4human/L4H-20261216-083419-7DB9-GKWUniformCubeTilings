@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Theorem 1.5 . For every fixed integer r\\geq 2 , as d\\to\\infty , \\log f_{r}(d)=\\left(\\frac{r}{2^{r-1}}+o(1)\\right)n\\log d. (1.5)",
+      "id": "subcube-4",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 2 ≤ r → Tendsto (fun d : ℕ =>\n    Real.log (gkwF 2 d {r}) / (gkwN d * Real.log d))\n    atTop (𝓝 ((r : ℝ) / 2^(r-1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-3e83c82e415d44f897b4ee017d3d5c50482e0499",
+  "reading": {
+    "en": {
+      "contribution": "Leading growth of fixed dimensional cube tilings.",
+      "credit": "Guo, Kuang and Wang give the proof in the cited edition.",
+      "motivation": "This fixes the leading term even for pure square tilings.",
+      "statement": "For each fixed integer $r\\ge2$, $\\log f_r(d)/(n\\log d)\\to r/2^{r-1}$.",
+      "title": "Leading growth of fixed dimensional cube tilings"
+    },
+    "zh": {
+      "contribution": "固定维立方体铺砌的首项。",
+      "credit": "Guo、Kuang 和 Wang 在原文中给出了证明。",
+      "motivation": "该式也确定了纯正方形铺砌的首项。",
+      "statement": "对固定整数 $r\\ge2$，有 $\\log f_r(d)/(n\\log d)\\to r/2^{r-1}$。",
+      "title": "固定维立方体铺砌的首项"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-083419-7DB9-GKWUniformCubeTilings",
+  "review_scope": {
+    "boundary_cases": "Terms at dimensions below the fixed tile dimension do not affect the limit.",
+    "correspondence": {
+      "conclusion": "For each fixed integer $r\\ge2$, $\\log f_r(d)/(n\\log d)\\to r/2^{r-1}$.",
+      "correspondence": "Division by the growing scale converts the little-oh term to convergence.",
+      "definitions": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+      "hypotheses": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+      "reviewer": "site-review-IO5LNeqFlW7gINe_2ob3rdYRk5faqbIId7a9321H-4A",
+      "scope": "p. 4, Theorem 1.5",
+      "source_statement": "Theorem 1.5 . For every fixed integer r\\geq 2 , as d\\to\\infty , \\log f_{r}(d)=\\left(\\frac{r}{2^{r-1}}+o(1)\\right)n\\log d. (1.5)"
+    },
+    "dependencies": "Mathlib, finite sets and real arithmetic. All paper-specific definitions appear above the target.",
+    "domains": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+    "nonvacuity": "Fix the same free coordinates in every tile.",
+    "preparer": "site-publication-3e83c82e415d44f897b4ee017d3d5c50482e0499",
+    "reviewer": "site-review-IO5LNeqFlW7gINe_2ob3rdYRk5faqbIId7a9321H-4A",
+    "source_sha256": "9afb06f16c6c9c3bf7c36e21500a7792a504101b2746699595d672a7f607bf5f",
+    "target_digest": "3661a425767c643ac200091e882f2f5f73e9457e9ccbbb0a08e33bcc00b2a4c9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manting Guo",
+      "Peiru Kuang",
+      "Yan Wang"
+    ],
+    "locator": "p. 4, Theorem 1.5",
+    "path": "README.md",
+    "prior_credit": "Guo, Kuang and Wang give the proof in the cited edition.",
+    "revision": "3e83c82e415d44f897b4ee017d3d5c50482e0499",
+    "sha256": "9afb06f16c6c9c3bf7c36e21500a7792a504101b2746699595d672a7f607bf5f"
+  },
+  "source_digest": "9afb06f16c6c9c3bf7c36e21500a7792a504101b2746699595d672a7f607bf5f",
+  "sources": {
+    "README.md": {
+      "sha256": "9afb06f16c6c9c3bf7c36e21500a7792a504101b2746699595d672a7f607bf5f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\nopen scoped Classical\n\nabbrev GKWPoint (q d : ℕ) := Fin d → Fin q\n\ndef gkwCube {q d : ℕ} (B : Set (GKWPoint q d)) (r : ℕ) : Prop :=\n  ∃ (S : Finset (Fin d)) (a : GKWPoint q d),\n    S.card = r ∧ B = {x | ∀ i, i ∉ S → x i = a i}\n\ndef gkwPartitions (q d : ℕ) (D : Set ℕ) (A : Set (GKWPoint q d)) :=\n  {P : Set (Set (GKWPoint q d)) |\n    (∀ B ∈ P, ∃ r ∈ D, gkwCube B r) ∧\n    P.Pairwise Disjoint ∧ ⋃₀ P = A}\n\nnoncomputable def gkwF (q d : ℕ) (D : Set ℕ) : ℝ :=\n  (gkwPartitions q d D Set.univ).ncard\n\nnoncomputable def gkwN (d : ℕ) : ℝ := (2 : ℝ)^(d-1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 2 ≤ r → Tendsto (fun d : ℕ =>\n    Real.log (gkwF 2 d {r}) / (gkwN d * Real.log d))\n    atTop (𝓝 ((r : ℝ) / 2^(r-1)))\n",
+    "state": "preparing",
+    "target_digest": "3661a425767c643ac200091e882f2f5f73e9457e9ccbbb0a08e33bcc00b2a4c9"
+  },
+  "target_id": "proposition"
+}

@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "3661a425767c643ac200091e882f2f5f73e9457e9ccbbb0a08e33bcc00b2a4c9",
-      "source": {
-        "revision": "3e83c82e415d44f897b4ee017d3d5c50482e0499",
-        "path": "README.md",
-        "sha256": "9afb06f16c6c9c3bf7c36e21500a7792a504101b2746699595d672a7f607bf5f",
-        "authors": [
-          "Manting Guo",
-          "Peiru Kuang",
-          "Yan Wang"
-        ],
-        "locator": "p. 4, Theorem 1.5",
-        "prior_credit": "Guo, Kuang and Wang give the proof in the cited edition."
-      },
       "reading": {
         "en": {
           "statement": "For each fixed integer $r\\ge2$, $\\log f_r(d)/(n\\log d)\\to r/2^{r-1}$.",
@@ -37,7 +23,45 @@
           "title": "固定维立方体铺砌的首项",
           "value": "该式也确定了纯正方形铺砌的首项。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Terms at dimensions below the fixed tile dimension do not affect the limit.",
+        "correspondence": {
+          "conclusion": "For each fixed integer $r\\ge2$, $\\log f_r(d)/(n\\log d)\\to r/2^{r-1}$.",
+          "correspondence": "Division by the growing scale converts the little-oh term to convergence.",
+          "definitions": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+          "hypotheses": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+          "reviewer": "site-review-IO5LNeqFlW7gINe_2ob3rdYRk5faqbIId7a9321H-4A",
+          "scope": "p. 4, Theorem 1.5",
+          "source_statement": "Theorem 1.5 . For every fixed integer r\\geq 2 , as d\\to\\infty , \\log f_{r}(d)=\\left(\\frac{r}{2^{r-1}}+o(1)\\right)n\\log d. (1.5)"
+        },
+        "dependencies": "Mathlib, finite sets and real arithmetic. All paper-specific definitions appear above the target.",
+        "domains": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+        "evidence": {
+          "audit_sha256": "778b7391631727ddedbd8ddbca14e6507b4fde07213216ae50de51fce98b17e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f61627fdb517f8a0f3e6b28fe582b1aca6b06cf41edaddd2d59f4343d93d2361"
+        },
+        "nonvacuity": "Fix the same free coordinates in every tile.",
+        "preparer": "site-publication-3e83c82e415d44f897b4ee017d3d5c50482e0499",
+        "reviewer": "site-review-IO5LNeqFlW7gINe_2ob3rdYRk5faqbIId7a9321H-4A",
+        "source_sha256": "9afb06f16c6c9c3bf7c36e21500a7792a504101b2746699595d672a7f607bf5f",
+        "target_digest": "3661a425767c643ac200091e882f2f5f73e9457e9ccbbb0a08e33bcc00b2a4c9"
+      },
+      "source": {
+        "authors": [
+          "Manting Guo",
+          "Peiru Kuang",
+          "Yan Wang"
+        ],
+        "locator": "p. 4, Theorem 1.5",
+        "path": "README.md",
+        "prior_credit": "Guo, Kuang and Wang give the proof in the cited edition.",
+        "revision": "3e83c82e415d44f897b4ee017d3d5c50482e0499",
+        "sha256": "9afb06f16c6c9c3bf7c36e21500a7792a504101b2746699595d672a7f607bf5f"
+      },
+      "state": "ready",
+      "target_digest": "3661a425767c643ac200091e882f2f5f73e9457e9ccbbb0a08e33bcc00b2a4c9"
     }
   }
 }

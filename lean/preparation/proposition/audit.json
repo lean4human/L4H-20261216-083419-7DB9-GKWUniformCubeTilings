@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimensions below the part dimension do not matter for the limit.",
+      "clause": "subcube-4",
+      "conclusion": "The quotient tends to the printed coefficient.",
+      "definitions": "The count allows exactly one part dimension.",
+      "dependencies": "Uses limits of real sequences and finite counts.",
+      "hypotheses": "The part dimension is fixed before the limit is taken.",
+      "nonvacuity": "Parallel parts show that the count is positive for large dimension.",
+      "quantifiers": "Every fixed part dimension from two on is covered.",
+      "scope_and_credit": "The credit to Guo, Kuang and Wang matches the edition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f61627fdb517f8a0f3e6b28fe582b1aca6b06cf41edaddd2d59f4343d93d2361",
+  "repository": "lean4human/L4H-20261216-083419-7DB9-GKWUniformCubeTilings",
+  "reviewer_operation": "site-review-IO5LNeqFlW7gINe_2ob3rdYRk5faqbIId7a9321H-4A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The theorem gives the first order of the logarithm of the number of partitions into subcubes of one fixed dimension, at least two. The target states the equivalent limit of the quotient by the parity class size times the logarithm of the dimension, for every such fixed dimension.",
+  "source_digest": "9afb06f16c6c9c3bf7c36e21500a7792a504101b2746699595d672a7f607bf5f",
+  "target_id": "proposition"
+}
